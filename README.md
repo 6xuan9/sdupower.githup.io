@@ -1,1 +1,1 @@
-# sdupower.githup.io
+# 2026sdupower.githup.io
