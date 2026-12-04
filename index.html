@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>校园充电站 · 安全充电</title>
+<style>
+/* 可编辑主题变量：集中调整页面色彩、圆角与内容宽度 */
+:root{--ink:#171717;--muted:#777;--line:#e8e8e8;--soft:#f6f6f4;--white:#fff;--green:#285d48;--green-bg:#edf5f0;--radius:18px;--max:760px}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f2;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5}button,input{font:inherit}button{cursor:pointer}.page{max-width:var(--max);margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 50px #00000008;padding-bottom:130px}.top{padding:24px 22px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:15px;align-items:center}.logo{width:60px;height:52px;background:#fff;border-radius:12px;display:grid;place-items:center;overflow:hidden;flex:0 0 auto}.logo img{width:100%;height:100%;object-fit:contain}.brand strong{font-size:19px;line-height:1.25;display:block}.brand small{color:var(--muted);font-size:12px}.help{border:1px solid var(--line);background:white;border-radius:99px;padding:7px 12px;font-size:12px;color:#555}.hero{padding:25px 22px 17px}.eyebrow{font-size:11px;letter-spacing:.14em;color:#777;text-transform:uppercase}.hero h1{font-size:25px;line-height:1.25;margin:6px 0 7px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);font-size:13px}.section{padding:20px 22px 0}.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}.section h2{font-size:15px;margin:0;font-weight:650}.hint{font-size:12px;color:var(--muted)}.ports{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.port{border:1px solid var(--line);background:#fff;border-radius:14px;min-height:78px;text-align:left;padding:10px 11px;transition:.15s;position:relative}.port:hover{border-color:#999}.port.selected{border:1.5px solid var(--ink);background:#fafaf8;box-shadow:inset 0 0 0 1px var(--ink)}.port.unavailable{opacity:.43;cursor:not-allowed}.port-num{font-size:14px;font-weight:650}.port-status{font-size:11px;color:#888;margin-top:5px;display:flex;align-items:center;gap:5px}.dot{height:6px;width:6px;border-radius:50%;background:#bbb}.port.selected .dot{background:var(--green)}.port.selected:after{content:"✓";position:absolute;right:9px;top:8px;font-size:12px;color:var(--green)}.panel{margin:20px 22px 0;padding:17px;border:1px solid var(--line);border-radius:var(--radius)}.amounts{display:grid;grid-template-columns:repeat(3,minmax(0,150px));justify-content:center;gap:12px;margin-top:17px}.amount{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 8px;min-height:78px;font-weight:650;font-size:18px}.amount small{display:block;font-weight:400;font-size:11px;color:#999;margin-top:5px}.amount.active{border-color:#222;background:#f8f8f6;box-shadow:inset 0 0 0 1px #222}.custom-wrap{margin-top:10px;display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 13px}.custom-wrap span{color:#777}.custom-wrap input{border:0;outline:none;width:100%;padding:12px 8px;background:transparent;font-size:14px}.estimate{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:#777;font-size:12px;display:flex;justify-content:space-between;gap:8px}.estimate strong{color:#444;font-weight:550}.methods{display:flex;gap:9px;margin-top:12px}.method{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff;text-align:left;display:flex;align-items:center;gap:9px}.method.active{border-color:#222;box-shadow:inset 0 0 0 1px #222}.method-icon{height:25px;width:25px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700}.wx{background:#e9f5ec;color:#38a45c}.ali{background:#eaf3fc;color:#1684d8}.method span:last-child{font-size:13px}.note{font-size:11px;color:#999;margin:10px 0 0}.safe{padding:16px 22px;color:#777;font-size:11px;display:flex;gap:8px}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,var(--max));padding:13px 22px calc(13px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}.total small{display:block;color:#888;font-size:11px}.total strong{font-size:23px;letter-spacing:-.04em}.primary{background:#171717;color:#fff;border:0;border-radius:13px;padding:13px 22px;font-size:14px;font-weight:600;min-width:160px}.primary:disabled{background:#aaa;cursor:not-allowed}.status-card{margin:20px 22px 0;background:#fafaf8;border:1px solid var(--line);border-radius:var(--radius);padding:17px;display:none}.status-top{display:flex;justify-content:space-between;align-items:center}.badge{border-radius:99px;background:#eee;padding:4px 9px;font-size:11px;color:#555}.badge.live{background:var(--green-bg);color:var(--green)}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}.metric{background:white;border:1px solid #eee;border-radius:12px;padding:11px}.metric small{display:block;color:#888;font-size:11px}.metric strong{font-size:19px;display:block;margin-top:4px}.actions{display:flex;gap:8px;margin-top:13px}.secondary{border:1px solid var(--line);background:white;border-radius:11px;padding:10px 14px}.modal-bg{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;justify-content:center;z-index:5}.modal{width:min(100%,520px);background:white;border-radius:22px 22px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #0002}.modal h3{margin:0;font-size:18px}.modal p{color:#777;font-size:13px}.summary{background:#f7f7f5;border-radius:13px;padding:13px;margin:15px 0;font-size:13px}.summary div{display:flex;justify-content:space-between;margin:6px 0}.modal .primary{width:100%}.close{float:right;border:0;background:none;font-size:20px;color:#777}.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);padding:10px 16px;background:#222;color:#fff;border-radius:99px;font-size:12px;display:none;z-index:9;white-space:nowrap}.hidden{display:none!important}
+@media(min-width:650px){body{padding:28px 0}.page{border-radius:22px;overflow:hidden;min-height:calc(100vh - 56px)}.bottom{bottom:28px;border-radius:0 0 22px 22px}.modal-bg{align-items:center}.modal{border-radius:22px;padding-bottom:22px}}
+@media(max-width:380px){.amounts{gap:8px}.amount{padding:15px 5px;min-height:72px;font-size:16px}.ports{gap:7px}.port{padding:9px 8px}.hero h1{font-size:23px}.primary{min-width:135px;padding:12px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="brand"><div class="logo"><img src="蓝绿电动滑板车充电标志.png" alt="电动滑板车充电" /></div><div><strong>校园充电站</strong></div></div><button class="help" id="helpBtn">使用帮助</button></header>
+<section class="hero"><div class="eyebrow">CAMPUS EV CHARGING</div><h1>扫码充电，一步到位</h1><p>选择充电接口与金额，连接车辆后即可开始。</p></section>
+<section class="section"><div class="section-head"><h2>选择充电接口</h2><span class="hint">请选择一个空闲接口</span></div><div class="ports" id="ports"></div></section>
+<div id="orderConfig">
+<section class="panel"><div class="section-head"><h2>选择充电金额</h2><span class="hint">按实际用电结算</span></div><div class="amounts" id="amounts"></div><label class="custom-wrap"><span>¥</span><input id="customAmount" type="number" min="1" max="200" step="1" placeholder="输入自定义金额（1–200元）"></label></section>
+<section class="panel"><div class="section-head"><h2>选择支付方式</h2></div><div class="methods"><button class="method active" data-method="微信支付"><span class="method-icon wx">微</span><span>微信支付</span></button><button class="method" data-method="支付宝"><span class="method-icon ali">支</span><span>支付宝</span></button></div></section>
+
+</div>
+<section class="status-card" id="statusCard"><div class="status-top"><div><strong id="statusTitle">等待车辆连接</strong><div class="hint" id="statusSub">请将车辆插头连接至接口</div></div><span class="badge" id="statusBadge">待连接</span></div><div class="metrics"><div class="metric"><small>实时电压</small><strong id="voltage">— V</strong></div><div class="metric"><small>实时电流</small><strong id="current">— A</strong></div><div class="metric"><small>实时功率</small><strong id="power">— kW</strong></div><div class="metric"><small>已充时长 · 已用金额</small><strong><span id="elapsed">00:00</span> · ¥<span id="spent">0.00</span></strong></div></div><div class="actions" id="connectActions"><button class="primary" id="connectBtn">模拟车辆已连接</button><button class="secondary" id="cancelBtn">取消订单</button></div><div class="actions hidden" id="chargingActions"><button class="secondary" id="stopBtn">停止充电并结算</button></div></section>
+<div class="bottom"><div class="total"><small id="bottomLabel">本次预付金额</small><strong>¥<span id="total">5</span></strong></div><button class="primary" id="payBtn">确认支付</button></div>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal"><button class="close" id="closeModal">×</button><h3 id="modalTitle">确认充电订单</h3><p id="modalDesc">请核对接口与金额，确认后进入模拟支付。</p><div class="summary" id="summary"></div><button class="primary" id="modalConfirm">确认支付</button></div></div><div class="toast" id="toast"></div>
+<script>
+/* 可编辑配置：金额档位、功率估算、等待连接时限与端口状态 */
+const CONFIG={presets:[2,3,5],estimatePowerKW:0.5,connectionTimeoutSeconds:60,maxAmount:200,portCount:8,busyPorts:[3]};
+let selectedPort=1,amount=5,method="微信支付",order=null,timer=null,toastTimer=null;
+/* 初始化端口和金额控件 */
+const ports=document.getElementById("ports"),amounts=document.getElementById("amounts");
+for(let i=1;i<=CONFIG.portCount;i++){const b=document.createElement("button");b.className="port"+(CONFIG.busyPorts.includes(i)?" unavailable":"")+(i===selectedPort?" selected":"");b.innerHTML='<div class="port-num">接口 '+i+'</div><div class="port-status"><i class="dot"></i>'+(CONFIG.busyPorts.includes(i)?"使用中":"空闲")+'</div>';if(!CONFIG.busyPorts.includes(i))b.onclick=()=>{selectedPort=i;document.querySelectorAll(".port").forEach((x,n)=>x.classList.toggle("selected",n===i-1))};ports.appendChild(b)}
+CONFIG.presets.forEach(v=>{const b=document.createElement("button");b.className="amount"+(v===amount?" active":"");b.innerHTML="¥"+v+"<small>预付金额</small>";b.onclick=()=>setAmount(v,true);amounts.appendChild(b)});
+function setAmount(v,fromPreset=false){amount=Number(v)||0;if(fromPreset)document.getElementById("customAmount").value="";document.querySelectorAll(".amount").forEach(b=>b.classList.toggle("active",Number(b.textContent.replace(/[^\d]/g,""))===amount&&fromPreset));updateEstimate()}
+function updateEstimate(){document.getElementById("total").textContent=(amount||0).toFixed(amount%1?2:0)}
+document.getElementById("customAmount").addEventListener("input",e=>{amount=Number(e.target.value)||0;document.querySelectorAll(".amount").forEach(b=>b.classList.remove("active"));updateEstimate()});
+document.querySelectorAll(".method").forEach(b=>b.onclick=()=>{method=b.dataset.method;document.querySelectorAll(".method").forEach(x=>x.classList.toggle("active",x===b))});
+function toast(t){const x=document.getElementById("toast");x.textContent=t;x.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.style.display="none",2200)}
+const modal=document.getElementById("modalBg");
+document.getElementById("payBtn").onclick=()=>{if(!selectedPort){toast("请选择一个接口");return}if(amount<1||amount>CONFIG.maxAmount){toast("请输入 1–"+CONFIG.maxAmount+" 元的金额");return}document.getElementById("summary").innerHTML='<div><span>充电接口</span><strong>接口 '+selectedPort+'</strong></div><div><span>预付金额</span><strong>¥'+amount.toFixed(2)+'</strong></div><div><span>支付方式</span><strong>'+method+'</strong></div>';modal.style.display="flex"};
+document.getElementById("closeModal").onclick=()=>modal.style.display="none";
+document.getElementById("modalConfirm").onclick=()=>{modal.style.display="none";beginOrder()};
+function beginOrder(){order={port:selectedPort,paid:amount,started:Date.now(),seconds:0,connected:false,spent:0};document.getElementById("orderConfig").classList.add("hidden");document.getElementById("statusCard").style.display="block";document.getElementById("statusTitle").textContent="等待车辆连接";document.getElementById("statusSub").textContent="请在 "+CONFIG.connectionTimeoutSeconds+" 秒内连接车辆";document.getElementById("statusBadge").textContent="待连接";document.getElementById("bottomLabel").textContent="已预付金额";document.getElementById("payBtn").classList.add("hidden");document.getElementById("connectActions").classList.remove("hidden");document.getElementById("chargingActions").classList.add("hidden");timer=setInterval(tick,1000);toast("模拟支付成功，请连接车辆")}
+function tick(){if(!order)return;order.seconds++;if(!order.connected&&order.seconds>=CONFIG.connectionTimeoutSeconds){finish(true);toast("等待超时，订单已取消并模拟退款");return}if(order.connected){order.spent=Math.min(order.paid,order.seconds*CONFIG.estimatePowerKW*1.2/3600);document.getElementById("voltage").textContent=(72+Math.sin(order.seconds/4)*.8).toFixed(1)+" V";document.getElementById("current").textContent=(CONFIG.estimatePowerKW*1000/72).toFixed(1)+" A";document.getElementById("power").textContent=CONFIG.estimatePowerKW.toFixed(2)+" kW";document.getElementById("spent").textContent=order.spent.toFixed(2);if(order.spent>=order.paid){finish(false);toast("预付金额已用完，充电结束")}}document.getElementById("elapsed").textContent=String(Math.floor(order.seconds/60)).padStart(2,"0")+":"+String(order.seconds%60).padStart(2,"0")}
+document.getElementById("connectBtn").onclick=()=>{if(!order)return;order.connected=true;order.seconds=0;document.getElementById("statusTitle").textContent="正在充电";document.getElementById("statusSub").textContent="充电数据为模拟实时数据";document.getElementById("statusBadge").textContent="充电中";document.getElementById("statusBadge").classList.add("live");const portButton=document.querySelectorAll(".port")[order.port-1];if(portButton){portButton.classList.add("unavailable");portButton.disabled=true;portButton.onclick=null;const portStatus=portButton.querySelector(".port-status");if(portStatus)portStatus.innerHTML="<i class=\"dot\"></i>使用中"}document.getElementById("connectActions").classList.add("hidden");document.getElementById("chargingActions").classList.remove("hidden");toast("车辆已连接，模拟充电开始")};
+function finish(timeout){if(!order)return;clearInterval(timer);const finalOrder={...order};order=null;const finishedButton=document.querySelectorAll(".port")[finalOrder.port-1];if(finishedButton&&!CONFIG.busyPorts.includes(finalOrder.port)){finishedButton.classList.remove("unavailable");finishedButton.disabled=false;const finishedStatus=finishedButton.querySelector(".port-status");if(finishedStatus)finishedStatus.innerHTML="<i class=\"dot\"></i>空闲";finishedButton.onclick=()=>{selectedPort=finalOrder.port;document.querySelectorAll(".port").forEach((x,n)=>x.classList.toggle("selected",n===finalOrder.port-1))}}document.getElementById("statusTitle").textContent=timeout?"订单已取消":"充电已完成";document.getElementById("statusSub").textContent=timeout?"未检测到车辆连接":"已安全停止并完成结算";document.getElementById("statusBadge").textContent=timeout?"已退款":"已结算";document.getElementById("statusBadge").classList.remove("live");document.getElementById("connectActions").classList.add("hidden");document.getElementById("chargingActions").classList.add("hidden");document.getElementById("bottomLabel").textContent=timeout?"模拟退款金额":"实际结算金额";document.getElementById("total").textContent=(timeout?finalOrder.paid:finalOrder.spent).toFixed(2);document.getElementById("payBtn").textContent="查看订单结算";document.getElementById("payBtn").classList.remove("hidden");document.getElementById("payBtn").onclick=()=>{document.getElementById("modalTitle").textContent=timeout?"订单已取消":"充电结算完成";document.getElementById("modalDesc").textContent=timeout?"未在规定时间内连接车辆，已模拟原路退款。":"感谢使用校园充电服务，以下为模拟结算信息。";document.getElementById("summary").innerHTML='<div><span>充电接口</span><strong>接口 '+finalOrder.port+'</strong></div><div><span>充电时长</span><strong>'+Math.floor(finalOrder.seconds/60)+' 分 '+finalOrder.seconds%60+' 秒</strong></div><div><span>模拟实耗电量</span><strong>'+(timeout?"0.00":(finalOrder.spent/1.2).toFixed(2))+' kWh</strong></div><div><span>'+(timeout?"模拟退款金额":"实际结算金额")+'</span><strong>¥'+(timeout?finalOrder.paid:finalOrder.spent).toFixed(2)+'</strong></div>';document.getElementById("modalConfirm").textContent="完成";document.getElementById("modalConfirm").onclick=()=>{modal.style.display="none";location.reload()};modal.style.display="flex"}}
+document.getElementById("stopBtn").onclick=()=>finish(false);document.getElementById("cancelBtn").onclick=()=>finish(true);document.getElementById("helpBtn").onclick=()=>toast("选接口 → 选金额 → 模拟支付 → 连接车辆开始充电");
+updateEstimate();
+</script>
+<script src="onenet-adapter.js"></script>
+<script>
+/* mode=onenet 时接入 OneNET；不带参数仍运行原有纯模拟模式。 */
+(() => {
+ const onenetMode = new URLSearchParams(location.search).get('mode') === 'onenet';
+ if (!onenetMode) return;
+ let poller = null;
+ const $ = id => document.getElementById(id);
+ const labels = { idle:'空闲', ready:'待连接', starting:'启动中', charging:'充电中', stopping:'停止中', fault:'故障' };
+ async function refreshReal() {
+   try {
+     const props = await OneNETCharging.readProperties();
+     for (let i=1;i<=8;i++) {
+       const p = OneNETCharging.mapPort(props,i), b=document.querySelectorAll('.port')[i-1];
+       if (!b) continue;
+       const state=String(p.state || 'unknown').toLowerCase();
+       b.classList.toggle('unavailable', !['idle','ready','空闲'].includes(state)); b.disabled=!['idle','ready','空闲'].includes(state);
+       const status=b.querySelector('.port-status'); if(status) status.innerHTML='<i class="dot"></i>'+((state==='charging'||state==='starting')?'使用中':(labels[state] || String(p.state || '状态未知')));
+       b.onclick = ['idle','ready','空闲'].includes(state) ? () => { selectedPort=i; document.querySelectorAll('.port').forEach((x,n)=>x.classList.toggle('selected',n===i-1)); } : null;
+     }
+     if (order) {
+       const p=OneNETCharging.mapPort(props,order.port), state=String(p.state || 'unknown').toLowerCase();
+       $('statusTitle').textContent=labels[state] || '设备状态未知'; $('statusSub').textContent='状态来自 OneNET 设备上报';
+       $('statusBadge').textContent=labels[state] || String(p.state || '未知'); $('statusBadge').classList.toggle('live',state==='charging');
+       $('voltage').textContent=(p.voltage ?? '—')+' V'; $('current').textContent=(p.current ?? '—')+' A'; $('power').textContent=(p.power ?? '—')+' kW';
+     }
+   } catch(e) { toast('OneNET读取失败：'+e.message); }
+ }
+ $('modalConfirm').addEventListener('click', async e => {
+   e.preventDefault(); e.stopImmediatePropagation();
+   if(!selectedPort || amount<1 || amount>CONFIG.maxAmount) { toast('请先选择有效端口和金额'); return; }
+   const btn=$('modalConfirm'); btn.disabled=true;
+   try {
+     // 当前仍是演示支付；这个按钮不会发起真实微信/支付宝扣款。
+     const demoOrderId='demo-'+Date.now();
+     await OneNETCharging.sendChargeCommand({action:'START',portId:selectedPort,orderId:demoOrderId,amountFen:Math.round(amount*100)});
+     modal.style.display='none'; order={port:selectedPort,paid:amount,orderId:demoOrderId};
+     $('orderConfig').classList.add('hidden'); $('statusCard').style.display='block'; $('connectActions').classList.add('hidden'); $('chargingActions').classList.remove('hidden');
+     $('statusTitle').textContent='启动命令已发送'; $('statusSub').textContent='等待 ESP32 回报执行状态'; $('statusBadge').textContent='命令已下发'; $('bottomLabel').textContent='演示支付金额'; $('payBtn').classList.add('hidden');
+     toast('已通过 OneNET 下发启动命令'); await refreshReal();
+   } catch(err) { toast('命令失败：'+err.message); }
+   finally { btn.disabled=false; }
+ },true);
+ $('stopBtn').addEventListener('click', async e => {
+   e.preventDefault(); e.stopImmediatePropagation(); if(!order)return;
+   try { await OneNETCharging.sendChargeCommand({action:'STOP',portId:order.port,orderId:order.orderId,amountFen:0}); $('statusTitle').textContent='停止命令已发送'; $('statusSub').textContent='等待 ESP32 确认停止'; toast('已发送停止命令'); }
+   catch(err) { toast('停止命令失败：'+err.message); }
+ },true);
+ $('connectBtn').classList.add('hidden');
+ refreshReal(); poller=setInterval(refreshReal,4000);
+})();
+</script>
+</body></html>
